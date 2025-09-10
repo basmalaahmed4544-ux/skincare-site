@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowUp Skincare | Premium Skincare Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fcf9f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #7a9e9f;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #5d8586;
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #44576d;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #7a9e9f;
+            margin: 15px auto 0;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #44576d;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #7a9e9f;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #7a9e9f;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.4) 100%);
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-left: 50px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #44576d;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #7a9e9f;
+            color: #7a9e9f;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7a9e9f;
+            color: white;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f3ee;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #44576d;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: #7a9e9f;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Skincare Quiz */
+        .quiz {
+            padding: 80px 0;
+            background-color: #f8f3ee;
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-step {
+            display: none;
+        }
+
+        .quiz-step.active {
+            display: block;
+        }
+
+        .quiz-question {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #44576d;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background: #f8f3ee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background: #e8d5c5;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #f8f3ee;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: #44576d;
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #44576d;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: #7a9e9f;
+            margin-top: 10px;
+        }
+
+        .footer-column p, .footer-column a {
+            color: #ccc;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                height: auto;
+                padding: 80px 0;
+            }
+
+            .hero-background {
+                position: relative;
+                height: 300px;
+            }
+
+            .hero-content {
+                margin: -50px 20px 0;
+                padding: 25px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Glow<span>Up</span></a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#quiz">Skincare Quiz</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&q=80&w=1770" alt="Elegant skincare products arranged beautifully with fresh flowers and plants">
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Your Journey to Radiant Skin Starts Here</h1>
+                <p>Discover personalized skincare solutions that transform your routine and reveal your natural glow. Our products are crafted with natural ingredients and scientific innovation.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn">Explore Products</a>
+                    <a href="#quiz" class="btn btn-secondary">Take Skincare Quiz</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Best Products</h2>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/Introducing-Korean-Skin-Care.webp" alt="Clear glass bottle of hydrating serum with dropper on a pink background" width="250">
+                    </div>
+                    <div class="product-info">
+                        <h3>Hydrating Miracle Serum</h3>
+                        <p>Deeply nourishing formula with hyaluronic acid for plump, dewy skin.</p>
+                        <div class="product-price">$42.00</div>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/61Oc-Mh82XL._SL1500_.jpg" alt="Jar of vitamin C cream with orange slices on a light orange background" width="250">
+                    </div>
+                    <div class="product-info">
+                        <h3>Vitamin C Brightening Cream</h3>
+                        <p>Revitalize your complexion and reduce the appearance of dark spots.</p>
+                        <div class="product-price">$38.00</div>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/Chamoist-New-Skin-Care-Set-Women-Gift-Sets-Sakura-Kits-Cleanser-Toner-Serum-Eye-Cream-essence-Serum-Beauty-Products-For-200ml_15ebacb8-0b7f-45a4-a42e-9b67ff1b717c.f0edc1cf96aab3c20fde16c1a7d6.avif" alt="Dark bottle of night repair elixir with starry background" width="250">
+                    </div>
+                    <div class="product-info">
+                        <h3>Overnight Repair Elixir</h3>
+                        <p>Powerful nighttime treatment that works while you sleep to restore your skin.</p>
+                        <div class="product-price">$56.00</div>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/0723_GT_Blog_MeccaImage.webp" alt="Jar of green clay mask with fresh aloe vera leaves" width="250">
+                    </div>
+                    <div class="product-info">
+                        <h3>Detoxifying Clay Mask</h3>
+                        <p>Deep cleansing formula that draws out impurities and minimizes pores.</p>
+                        <div class="product-price">$32.00</div>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/71PeuJZEZ+L._SL1500_.jpg" alt="Dark bottle of night repair elixir with starry background" width="250">
+                    </div>
+                    <div class="product-info">
+                        <h3>Overnight Repair Elixir</h3>
+                        <p>Powerful nighttime treatment that works while you sleep to restore your skin.</p>
+                        <div class="product-price">$56.00</div>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/9b8170fe225ed467e9f1b2b927b3c932.jpg" alt="Dark bottle of night repair elixir with starry background" width="250">
+                    </div>
+                    <div class="product-info">
+                        <h3>Overnight Repair Elixir</h3>
+                        <p>Powerful nighttime treatment that works while you sleep to restore your skin.</p>
+                        <div class="product-price">$56.00</div>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skincare Quiz Section -->
+    <section class="quiz" id="quiz">
+        <div class="container">
+            <h2 class="section-title">Find Your Perfect Routine</h2>
+            <div class="quiz-container">
+                <div class="quiz-step active" id="step1">
+                    <h3 class="quiz-question">What is your main skin concern?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-next="step2">Dryness and dehydration</div>
+                        <div class="quiz-option" data-next="step2">Acne and breakouts</div>
+                        <div class="quiz-option" data-next="step2">Aging and wrinkles</div>
+                        <div class="quiz-option" data-next="step2">Dullness and uneven tone</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-step" id="step2">
+                    <h3 class="quiz-question">How would you describe your skin type?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-next="step3">Dry</div>
+                        <div class="quiz-option" data-next="step3">Oily</div>
+                        <div class="quiz-option" data-next="step3">Combination</div>
+                        <div class="quiz-option" data-next="step3">Sensitive</div>
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="btn" id="prev-btn">Previous</button>
+                    </div>
+                </div>
+                
+                <div class="quiz-step" id="step3">
+                    <h3 class="quiz-question">What's your skincare priority?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-next="results">Hydration</div>
+                        <div class="quiz-option" data-next="results">Anti-aging</div>
+                        <div class="quiz-option" data-next="results">Acne control</div>
+                        <div class="quiz-option" data-next="results">Brightening</div>
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="btn" id="prev-btn-2">Previous</button>
+                    </div>
+                </div>
+                
+                <div class="quiz-step" id="results">
+                    <h3 class="quiz-question">Your Personalized Routine</h3>
+                    <p>Based on your answers, we recommend:</p>
+                    <ul>
+                        <li>Hydrating Cleanser</li>
+                        <li>Vitamin C Serum</li>
+                        <li>Moisturizing Cream</li>
+                        <li>Weekly Hydrating Mask</li>
+                    </ul>
+                    <div class="quiz-navigation">
+                        <button class="btn" id="prev-btn-3">Previous</button>
+                        <a href="#products" class="btn">View Recommended Products</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The vitamin C cream completely transformed my skin! I've never received so many compliments on my complexion."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1000" alt="Portrait of Jessica smiling with clear skin">
+                        <div class="author-info">
+                            <h4>Jessica M.</h4>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I've struggled with acne for years, but the detoxifying mask and serum have cleared my skin like nothing else."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=1000" alt="Portrait of Alex with clear skin after acne treatment">
+                        <div class="author-info">
+                            <h4>Alex T.</h4>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The overnight elixir is magic in a bottle! I wake up with plump, glowing skin every time I use it."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&q=80&w=1000" alt="Portrait of Sarah with radiant skin">
+                        <div class="author-info">
+                            <h4>Sarah L.</h4>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GlowUp Skincare</h3>
+                    <p>Providing high-quality, effective skincare products to help you achieve your healthiest, most radiant skin.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#">Home</a>
+                    <a href="#products">Products</a>
+                    <a href="#quiz">Skincare Quiz</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#">About Us</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty St, Glow City</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@glowup.com</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get special offers, free giveaways, and skincare tips.</p>
+                    <form>
+                        <input type="email" placeholder="Your Email" style="padding: 10px; width: 100%; margin-bottom: 10px; border-radius: 4px; border: none;">
+                        <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 GlowUp Skincare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Quiz Functionality
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        const prevBtn = document.getElementById('prev-btn');
+        const prevBtn2 = document.getElementById('prev-btn-2');
+        const prevBtn3 = document.getElementById('prev-btn-3');
+        
+        let currentStep = 'step1';
+        const stepHistory = [];
+        
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const nextStep = option.getAttribute('data-next');
+                if (nextStep) {
+                    stepHistory.push(currentStep);
+                    document.getElementById(currentStep).classList.remove('active');
+                    document.getElementById(nextStep).classList.add('active');
+                    currentStep = nextStep;
+                }
+            });
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            if (stepHistory.length > 0) {
+                document.getElementById(currentStep).classList.remove('active');
+                currentStep = stepHistory.pop();
+                document.getElementById(currentStep).classList.add('active');
+            }
+        });
+        
+        prevBtn2.addEventListener('click', () => {
+            if (stepHistory.length > 0) {
+                document.getElementById(currentStep).classList.remove('active');
+                currentStep = stepHistory.pop();
+                document.getElementById(currentStep).classList.add('active');
+            }
+        });
+        
+        prevBtn3.addEventListener('click', () => {
+            if (stepHistory.length > 0) {
+                document.getElementById(currentStep).classList.remove('active');
+                currentStep = stepHistory.pop();
+                document.getElementById(currentStep).classList.add('active');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
